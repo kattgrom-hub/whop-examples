@@ -47,7 +47,7 @@ async function readWhopWebhook(request) {
   }
   // Never infer a legacy envelope or normalize arbitrary event names.
   if (!body || body.api_version !== "v1" || typeof body.type !== "string" ||
-    !/^[a-z_]+\.[a-z_]+$/.test(body.type) ||
+    !/^[a-z_]+(\.[a-z_]+)+$/.test(body.type) ||
     typeof body.id !== "string" || body.id !== request.headers.get("webhook-id") ||
     !body.data || typeof body.data !== "object" || Array.isArray(body.data)) {
     throw new WebhookRequestError("Malformed v1 event", 400);

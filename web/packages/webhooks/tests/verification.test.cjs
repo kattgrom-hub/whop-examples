@@ -16,6 +16,10 @@ const event = { id: "msg_Test", api_version: "v1", type: "payment.succeeded", ac
 test("current SDK accepts literal ws_ secret and exact signed bytes", async () => {
   assert.deepEqual(await readWhopWebhook(signed(event)), event);
 });
+test("accepts three-segment event types", async () => {
+  const threeSegment = { ...event, type: "chat.message.created" };
+  assert.deepEqual(await readWhopWebhook(signed(threeSegment)), threeSegment);
+});
 for (const [label, options] of Object.entries({
   tampered: { transform: raw => raw + " " }, wrongKey: { key: "other" }, stale: { age: -600 }, future: { age: 600 },
   missingId: { override: { "webhook-id": "" } }, missingTimestamp: { override: { "webhook-timestamp": "" } },
